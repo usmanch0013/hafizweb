@@ -17,6 +17,8 @@ export function stripHtml(content: string): string {
   return content
     .replace(/<[^>]+>/g, ' ')
     .replace(/&nbsp;/g, ' ')
+    // Decode numeric entities (WP uses &#038; &#8211; &#8217; … in titles/headings)
+    .replace(/&#(\d+);/g, (_m, code) => String.fromCharCode(parseInt(code, 10)))
     .replace(/&amp;/g, '&')
     .replace(/\s+/g, ' ')
     .trim();

@@ -23,7 +23,9 @@ function stripHtml(html: string): string {
   return html
     .replace(/<[^>]+>/g, ' ')
     .replace(/&nbsp;/g, ' ')
-    .replace(/&#8217;/g, "'")
+    // WP REST API encodes & as &#038; (and uses &#8211; &#8217; etc.) in titles —
+    // decode numeric entities so they don't render literally on the main domain.
+    .replace(/&#(\d+);/g, (_m, code) => String.fromCharCode(parseInt(code, 10)))
     .replace(/&amp;/g, '&')
     .replace(/\s+/g, ' ')
     .trim();
