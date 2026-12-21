@@ -26,6 +26,9 @@ export const metadata: Metadata = {
   category: 'Finance',
   applicationName: SITE_NAME,
   formatDetection: { email: false, telephone: false },
+  other: {
+    'google-adsense-account': 'ca-pub-3860892811519409',
+  },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
