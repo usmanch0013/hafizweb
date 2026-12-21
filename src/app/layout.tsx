@@ -48,6 +48,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             strategy="beforeInteractive"
           />
         )}
+        <Script
+          id="adsense-script-9075508302481936"
+          async
+          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9075508302481936"
+          crossOrigin="anonymous"
+          strategy="beforeInteractive"
+        />
         <SiteChrome>{children}</SiteChrome>
         <CookieConsent />
       </body>
