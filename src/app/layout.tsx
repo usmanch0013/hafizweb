@@ -29,7 +29,8 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
-  const adsenseClient = process.env.NEXT_PUBLIC_ADSENSE_CLIENT;
+  const adsenseClient =
+    process.env.NEXT_PUBLIC_ADSENSE_CLIENT || 'ca-pub-3860892811519409';
 
   return (
     <html lang="en-AU" className={plusJakarta.variable}>
